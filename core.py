@@ -84,7 +84,7 @@ def batch_zip_directories(
     progress_callback: Optional[Callable[[int, int], None]] = None
 ) -> Dict[str, Any]:
     """
-    使用多线程（在 Python 3.14t 下充分发挥自由线程优势）批量压缩一阶子目录。
+    使用多线程（在 Python 3.13t 下充分发挥自由线程优势）批量压缩一阶子目录。
     返回值规范：统一返回字典，不管正常还是异常包含相同字段，无值设为空。
     """
     result = {
@@ -136,7 +136,7 @@ def batch_zip_directories(
         task_results = []
         completed_tasks = 0
         
-        # 使用 ThreadPoolExecutor。在 Python 3.14t（Free-threaded）模式下，
+        # 使用 ThreadPoolExecutor。在 Python 3.13t（Free-threaded）模式下，
         # zlib 压缩这类 CPU 密集的计算将被多核并发运行，无 GIL 锁限制。
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             # 提交所有子目录打包任务

@@ -36,7 +36,7 @@ def print(*args, **kwargs):
                 pass
 
 def is_free_threaded() -> bool:
-    """检测是否运行在 Python 3.13t/3.14t 自由线程 (GIL-free) 模式下"""
+    """检测是否运行在 Python 3.13t 自由线程 (GIL-free) 模式下"""
     try:
         return not sys._is_gil_enabled()
     except AttributeError:
@@ -60,7 +60,7 @@ except ImportError:
 BANNER = rf"""
 {CYAN}{BOLD}============================================================
       📁 Windows 批量/全量高并发压缩控制台 (CLI)
-      优化适配：Python 3.14t Free-Threaded 自由线程模式
+      优化适配：Python 3.13t Free-Threaded 自由线程模式
 ============================================================{RESET}
 """
 
@@ -68,7 +68,7 @@ def print_banner():
     print(BANNER)
     free_threaded = is_free_threaded()
     status_color = GREEN if free_threaded else YELLOW
-    status_text = "⚡ Python 3.14t 自由线程模式：已启用 (多核无 GIL 极致并行)" if free_threaded else "ℹ️ 标准 Python 模式 (多线程协作)"
+    status_text = "⚡ Python 3.13t 自由线程模式：已启用 (多核无 GIL 极致并行)" if free_threaded else "ℹ️ 标准 Python 模式 (多线程协作)"
     print(f"环境状态: {status_color}{BOLD}{status_text}{RESET}\n")
 
 def terminal_log(msg: str):
@@ -187,7 +187,7 @@ def main():
         return
 
     parser = argparse.ArgumentParser(
-        description="Windows 批量子目录并行压缩工具 CLI 控制台 (适配 Python 3.14t Free-Threaded)"
+        description="Windows 批量子目录并行压缩工具 CLI 控制台 (适配 Python 3.13t Free-Threaded)"
     )
     parser.add_argument("src_dirs", nargs="+", help="源目录路径（可传入一个或多个具体的文件夹目录）")
     parser.add_argument("-m", "--mode", choices=["batch", "single"], default="batch",
