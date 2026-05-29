@@ -1,0 +1,14 @@
+[project]
+name = "batch-zip-tool"
+version = "0.1.0"
+description = "A multi-threaded batch directory zip tool optimized for Python 3.14t Free-Threaded mode"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "PySide6",
+    "windnd",
+    "colorama",
+]
+
+[tool.uv]
+managed = true
